@@ -6,20 +6,20 @@ import { palette,useTheme } from '../theme';
 
 type Screen='Splash'|'Welcome'|'ChooseYourRole'|'ChauffeurIntro'|'BenefitsSafety'|'GetStarted'|'PhasePlaceholder';
 const LanguagePill=()=>{const {language,setLanguage}=usePreferences();return <Pressable onPress={()=>setLanguage(language==='fr'?'en':'fr')} style={{height:30,paddingHorizontal:10,borderRadius:16,backgroundColor:'#fff',borderWidth:1,borderColor:'#DCE3EE',flexDirection:'row',alignItems:'center',gap:5,shadowColor:'#062052',shadowOpacity:.12,shadowRadius:5,elevation:3}}><Text style={{fontFamily:'Poppins_600SemiBold',fontSize:11,color:'#111827'}}>{language.toUpperCase()}</Text><Text style={{fontSize:9,color:'#334155'}}>⌄</Text></Pressable>}
-const BrandMark=({compact=false}:{compact?:boolean})=>(
- <View style={{alignItems:'center'}}>
-  <Text style={{fontFamily:'Poppins_700Bold',fontSize:compact?17:23,color:'#0B3B8C',letterSpacing:-1}}>Extra Mile</Text>
-  <Text style={{fontFamily:'Poppins_700Bold',fontSize:compact?17:23,color:'#D91E2A',letterSpacing:-1,marginTop:compact?-7:-9}}>Auto</Text>
- </View>
-);
+const BrandLogo=({height=36,splash=false}:{height?:number;splash?:boolean})=>{
+ const {mode}=useTheme();
+ return <View style={{alignItems:'center',justifyContent:'center',backgroundColor:mode==='dark'||splash?'#FFFFFF':'transparent',borderRadius:splash?0:12,paddingHorizontal:splash?0:8,paddingVertical:splash?0:2}}>
+  <Image source={require('../../assets/images/extramile-auto-logo.png')} style={{width:splash?300:height*3.7,height}} resizeMode="contain"/>
+ </View>;
+};
 const Splash=({go}:{go:(s:Screen)=>void})=>{
- const t=useT(); useEffect(()=>{const id=setTimeout(()=>go('Welcome'),2200);return()=>clearTimeout(id)},[go]);
- return <View style={{flex:1,backgroundColor:'#EAF4FF'}}><Image source={require('../../assets/images/splash-screen-bg.png')} style={{position:'absolute',width:'100%',height:'100%'}} resizeMode="cover"/><View style={{position:'absolute',top:'13%',width:'100%',alignItems:'center'}}><BrandMark/><Text style={{fontFamily:'Poppins_400Regular',fontSize:12,color:'#334155',marginTop:4}}>Drive. Earn. Grow.</Text></View><View style={{position:'absolute',bottom:'7%',width:'100%',alignItems:'center'}}><ActivityIndicator color={palette.white} size="large"/><Text style={{color:palette.white,fontFamily:'Poppins_600SemiBold',marginTop:12,fontSize:12}}>{t.loading}</Text></View></View>
+ const t=useT(); useEffect(()=>{const id=setTimeout(()=>go('Welcome'),10*1000);return()=>clearTimeout(id)},[go]);
+ return <View style={{flex:1,backgroundColor:'#EAF4FF'}}><Image source={require('../../assets/images/splash-screen-bg.png')} style={{position:'absolute',width:'100%',height:'100%'}} resizeMode="cover"/><View style={{position:'absolute',top:'13%',width:'100%',alignItems:'center'}}><BrandLogo height={58} splash/><Text style={{fontFamily:'Poppins_400Regular',fontSize:12,color:'#334155',marginTop:4}}>Drive. Earn. Grow.</Text></View><View style={{position:'absolute',bottom:'7%',width:'100%',alignItems:'center'}}><ActivityIndicator color={palette.white} size="large"/><Text style={{color:palette.white,fontFamily:'Poppins_600SemiBold',marginTop:12,fontSize:12}}>{t.loading}</Text></View></View>
 };
 const Welcome=({go}:{go:(s:Screen)=>void})=>{
  const t=useT(); const {colors}=useTheme(); const ins=useSafeAreaInsets();
  return <ScrollView style={{flex:1,backgroundColor:colors.background}} contentContainerStyle={{paddingTop:ins.top,paddingBottom:16,paddingHorizontal:18}}>
-  <View style={{height:48,alignItems:'center',justifyContent:'center'}}><BrandMark compact/></View>
+  <View style={{height:48,alignItems:'center',justifyContent:'center'}}><BrandLogo height={36}/></View>
   <View style={{position:'absolute',right:18,top:ins.top+9}}><LanguagePill/></View>
   <Text style={{fontFamily:'Poppins_700Bold',fontSize:24,lineHeight:27,color:palette.blue,marginTop:10}}>{t.welcomeTitle}</Text>
   <Text style={{fontFamily:'Poppins_400Regular',fontSize:11,lineHeight:16,color:'#334155',marginTop:5}}>{t.welcomeSubtitle}</Text>
@@ -34,7 +34,7 @@ const ChooseYourRole=({back,go}:{back:()=>void;go:(s:Screen)=>void})=>{
  const t=useT(); const {colors}=useTheme(); const ins=useSafeAreaInsets(); const [selected,setSelected]=useState<string[]>([]);
  const toggle=(v:string)=>setSelected(s=>s.includes(v)?s.filter(x=>x!==v):[...s,v]);
  return <ScrollView style={{flex:1,backgroundColor:colors.background}} contentContainerStyle={{paddingTop:ins.top,paddingHorizontal:18,paddingBottom:20}}>
-  <View style={{height:48,justifyContent:'center'}}><Pressable onPress={back} style={{width:38,height:38,borderRadius:19,backgroundColor:'#fff',alignItems:'center',justifyContent:'center',shadowColor:'#000',shadowOpacity:.12,shadowRadius:4,elevation:3}}><Text style={{fontSize:20}}>‹</Text></Pressable><View style={{position:'absolute',left:70,right:70,alignItems:'center'}}><BrandMark compact/></View><View style={{position:'absolute',right:0}}><LanguagePill/></View></View>
+  <View style={{height:48,justifyContent:'center'}}><Pressable onPress={back} style={{width:38,height:38,borderRadius:19,backgroundColor:'#fff',alignItems:'center',justifyContent:'center',shadowColor:'#000',shadowOpacity:.12,shadowRadius:4,elevation:3}}><Text style={{fontSize:20}}>‹</Text></Pressable><View style={{position:'absolute',left:70,right:70,alignItems:'center'}}><BrandLogo height={36}/></View><View style={{position:'absolute',right:0}}><LanguagePill/></View></View>
   <Text style={{fontFamily:'Poppins_700Bold',fontSize:23,textAlign:'center',color:palette.blue,marginTop:12}}>{t.roleTitle}</Text>
   <Text style={{fontFamily:'Poppins_400Regular',fontSize:10,textAlign:'center',color:'#334155',marginTop:-2}}>{t.roleSubtitle}</Text>
   {[['owner',t.owner,t.ownerSub,require('../../assets/images/role-owner-card.png')],['chauffeur',t.chauffeur,t.chauffeurSub,require('../../assets/images/role-chauffeur-card.png')]].map(([key,title,sub,image])=>{
@@ -44,9 +44,7 @@ const ChooseYourRole=({back,go}:{back:()=>void;go:(s:Screen)=>void})=>{
   <Pressable onPress={()=>go('ChauffeurIntro')} style={{height:48,borderRadius:24,backgroundColor:palette.blue,alignItems:'center',justifyContent:'center',marginTop:12}}><Text style={{color:'white',fontFamily:'Poppins_700Bold',fontSize:13}}>{t.continue} →</Text></Pressable>
  </ScrollView>
 };
-const Logo=()=>(
- <View style={{alignItems:'center'}}><Text style={{fontFamily:'Poppins_700Bold',fontSize:18,color:'#0B3B8C'}}>Extra Mile</Text><Text style={{fontFamily:'Poppins_700Bold',fontSize:18,color:'#D91E2A',marginTop:-8}}>— Auto —</Text></View>
-);
+const Logo=()=> <BrandLogo height={36}/>;
 const ChauffeurIntro=({go,back}:{go:(s:Screen)=>void;back:()=>void})=>{
  const t=useT(); const ins=useSafeAreaInsets();
  const benefits=[[ '🚗',t.regularTrips],['◷',t.flexible],['▥',t.earnings],['🎧',t.support]];
